@@ -170,7 +170,10 @@ function start(root, THREE) {
   function quote() {
     if (!P) return null;
     const named = !!realName() && !!P.name;
-    return { named, total: P.base + (named ? P.name : 0), lines: [{ key: 'base', amount: P.base }].concat(named ? [{ key: 'name', amount: P.name }] : []) };
+    // was = the regular total while the set is on sale (Compare-at price), else 0
+    const total = P.base + (named ? P.name : 0);
+    const was = (P.wasBase || P.base) + (named ? (P.wasName || P.name) : 0);
+    return { named, total, was: was > total + 0.001 ? was : 0, lines: [{ key: 'base', amount: P.base }].concat(named ? [{ key: 'name', amount: P.name }] : []) };
   }
 
   /* ---------------- DOM skeleton ---------------- */
@@ -711,14 +714,15 @@ function start(root, THREE) {
   function priceLine() {
     const q = quote();
     if (!q) return { label: '', value: t('pSoon') };
-    return { label: step === 3 ? t('pTotal') : t(q.named ? 'pNamed' : 'pSet'), value: money(q.total) };
+    return { label: step === 3 ? t('pTotal') : t(q.named ? 'pNamed' : 'pSet'), value: money(q.total), was: q.was ? money(q.was) : '' };
   }
   function renderPrice() {
     const p = priceLine();
+    const was = p.was ? `<s class="cfg-was">${esc(p.was)}</s>` : '';
     const tot = dock.querySelector('[data-total]');
-    if (tot) tot.innerHTML = p.label ? `<span>${esc(p.label)}</span><b>${esc(p.value)}</b>` : `<span class="is-soon">${esc(p.value)}</span>`;
+    if (tot) tot.innerHTML = p.label ? `<span>${esc(p.label)}</span>${was}<b>${esc(p.value)}</b>` : `<span class="is-soon">${esc(p.value)}</span>`;
     const m = $('[data-price-m]');
-    m.innerHTML = p.label ? `<b>${esc(p.value)}</b><span>${esc(p.label)}</span>` : `<span class="is-soon">${esc(p.value)}</span>`;
+    m.innerHTML = p.label ? `<b>${was}${esc(p.value)}</b><span>${esc(p.label)}</span>` : `<span class="is-soon">${esc(p.value)}</span>`;
   }
 
   // the colour pairs as one radio group of cards

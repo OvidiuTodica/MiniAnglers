@@ -125,7 +125,7 @@
         <p class="champ-sub"{% if s.champ_sub == blank %} data-i18n="promo.champ_sub"{% elsif s.champ_sub_en != blank %} data-i18n-en="{{ s.champ_sub_en | escape }}"{% endif %}>{{ s.champ_sub | default: 'Setul de concurs. Scrie un nume și vezi-l pe fiecare piesă.' }}</p>
         {%- if cp != blank and cp.available -%}
           {%- assign cvs = cp.variants | where: 'available' | sort: 'price' -%}
-          <p class="champ-price"><span data-i18n="promo.champ_from">Setul de la</span> <b>{{ cvs.first.price | money_without_trailing_zeros }}</b></p>
+          <p class="champ-price"><span data-i18n="promo.champ_from">Setul de la</span> <b>{{ cvs.first.price | money_without_trailing_zeros }}</b>{% if cvs.first.compare_at_price > cvs.first.price %} <s>{{ cvs.first.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</p>
         {%- endif -%}
       </div>
       <a class="champ-shot" href="{{ champ_url }}" tabindex="-1" aria-hidden="true">

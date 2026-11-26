@@ -50,6 +50,17 @@
       {%- assign name_fee = addon.price -%}
     {%- endif -%}
   {%- endif -%}
+  {%- comment -%} Sale (Compare-at price): the regular price of each part, shown crossed out next to the total {%- endcomment -%}
+  {%- assign was_base = plain.price -%}
+  {%- if plain.compare_at_price > plain.price -%}{%- assign was_base = plain.compare_at_price -%}{%- endif -%}
+  {%- assign was_name = name_fee -%}
+  {%- if named -%}
+    {%- assign was_named = named.price -%}
+    {%- if named.compare_at_price > named.price -%}{%- assign was_named = named.compare_at_price -%}{%- endif -%}
+    {%- assign was_name = was_named | minus: was_base -%}
+  {%- elsif addon and addon.compare_at_price > addon.price -%}
+    {%- assign was_name = addon.compare_at_price -%}
+  {%- endif -%}
 {%- endif -%}
 {%- assign contact_url = pages['contact'].url | default: routes.root_url -%}
 
@@ -60,7 +71,7 @@
       "code": "MC",
       "title": {{ cp.title | default: 'Method Champions' | json }},
       "currency": {{ cart.currency.iso_code | json }},
-      "prices": {% if has_p %}{ "base": {{ plain.price | divided_by: 100.0 | json }}, "name": {{ name_fee | divided_by: 100.0 | json }} }{% else %}null{% endif %},
+      "prices": {% if has_p %}{ "base": {{ plain.price | divided_by: 100.0 | json }}, "name": {{ name_fee | divided_by: 100.0 | json }}, "wasBase": {{ was_base | divided_by: 100.0 | json }}, "wasName": {{ was_name | divided_by: 100.0 | json }} }{% else %}null{% endif %},
       "cart": {% if has_p %}{ "plain": {{ plain.id | json }}, "named": {% if named %}{{ named.id | json }}{% else %}null{% endif %}, "addon": {% if addon %}{{ addon.id | json }}{% else %}null{% endif %} }{% else %}null{% endif %},
       "cartUrl": {{ routes.cart_url | json }},
       "contact": {{ contact_url | json }},
