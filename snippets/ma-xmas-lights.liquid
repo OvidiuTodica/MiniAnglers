@@ -1,0 +1,27 @@
+{%- comment -%}
+  A string of Christmas lights across the full width: one 180 px swag (wire + 4 bulbs) repeated by
+  an SVG pattern, so it fits any screen. A second pattern adds a brighter glow to two bulbs per
+  swag and fades in and out (.xmas-twinkle; off with reduced motion). Decoration only.
+  Usage: {% render 'ma-xmas-lights', id: 'xl-band' %}   (id must be unique on the page)
+{%- endcomment -%}
+<svg class="xmas-lights" width="100%" height="48" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="{{ id }}-a" width="180" height="48" patternUnits="userSpaceOnUse">
+      <path class="xl-wire" d="M0 2Q90 34 180 2"/>
+      <rect class="xl-cap" x="34" y="11" width="4" height="4" rx="1"/>
+      <rect class="xl-cap" x="70" y="16" width="4" height="4" rx="1"/>
+      <rect class="xl-cap" x="106" y="16" width="4" height="4" rx="1"/>
+      <rect class="xl-cap" x="142" y="11" width="4" height="4" rx="1"/>
+      <circle class="xl-glow xl-gold" cx="36" cy="21" r="10"/><ellipse class="xl-gold" cx="36" cy="21" rx="3.6" ry="5.5"/>
+      <circle class="xl-glow xl-white" cx="72" cy="26" r="10"/><ellipse class="xl-white" cx="72" cy="26" rx="3.6" ry="5.5"/>
+      <circle class="xl-glow xl-mint" cx="108" cy="26" r="10"/><ellipse class="xl-mint" cx="108" cy="26" rx="3.6" ry="5.5"/>
+      <circle class="xl-glow xl-gold" cx="144" cy="21" r="10"/><ellipse class="xl-gold" cx="144" cy="21" rx="3.6" ry="5.5"/>
+    </pattern>
+    <pattern id="{{ id }}-b" width="180" height="48" patternUnits="userSpaceOnUse">
+      <circle class="xl-glow-big xl-gold" cx="36" cy="21" r="13"/>
+      <circle class="xl-glow-big xl-mint" cx="108" cy="26" r="13"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="48" fill="url(#{{ id }}-a)"/>
+  <rect class="xmas-twinkle" width="100%" height="48" fill="url(#{{ id }}-b)"/>
+</svg>

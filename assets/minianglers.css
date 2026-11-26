@@ -861,4 +861,99 @@ a, button{ -webkit-tap-highlight-color:rgba(0,0,0,0); }
   .scard.is-offer:hover, .pcard.is-offer:hover{ transform:none; }
 }
 
-/* cache bust 20260923T095718Z */
+/* ---------- Christmas: "Lumini de seară" (owner's pick 2026-11-26) ----------
+   On while Theme settings > Christmas is on and before its last day (snippets/ma-xmas-on).
+   Top bar, catnav item, homepage section (sections/ma-xmas), sale-label dot, the
+   "Ajunge de Crăciun" box (snippets/ma-xmas-ship) and lights in the footer. Tokens only. */
+.xmas-dot{ display:inline-block; flex:none; width:8px; height:8px; margin-right:8px; border-radius:50%; background:var(--signal); box-shadow:0 0 10px 3px color-mix(in srgb, var(--signal) 55%, transparent); vertical-align:1px; }
+.announce.is-xmas .announce-link{ color:var(--signal); }
+.announce.is-xmas .announce-offer:hover .announce-link{ color:#fff; }
+.catnav a.catnav-xmas{ color:var(--ink); font-weight:700; }
+.catnav a.catnav-xmas:hover{ color:var(--neon-deep); border-color:var(--signal); }
+
+/* string of lights (snippets/ma-xmas-lights) */
+.xmas-lights{ position:absolute; left:0; top:0; width:100%; height:48px; pointer-events:none; }
+.xl-wire{ fill:none; stroke:color-mix(in srgb, var(--mute) 75%, transparent); stroke-width:1.5; }
+.xl-cap{ fill:var(--mute); }
+.xl-gold{ fill:var(--signal); }
+.xl-white{ fill:#fff; }
+.xl-mint{ fill:var(--accent-on-dark); }
+.xl-glow{ opacity:.22; }
+.xl-glow-big{ opacity:.5; }
+.xmas-twinkle{ animation:xmas-twinkle 2.8s ease-in-out infinite; }
+@keyframes xmas-twinkle{ 0%,100%{ opacity:1; } 50%{ opacity:.12; } }
+
+/* homepage section (sections/ma-xmas) */
+.xmas{ position:relative; overflow:hidden; background:var(--ink); color:#fff; }
+.xmas-glow{ position:absolute; border-radius:50%; pointer-events:none; }
+.xmas-glow.g1{ left:2%; top:30%; width:280px; height:280px; background:radial-gradient(closest-side, color-mix(in srgb, var(--signal) 24%, transparent), transparent); }
+.xmas-glow.g2{ left:42%; top:58%; width:220px; height:220px; background:radial-gradient(closest-side, color-mix(in srgb, var(--accent-on-dark) 16%, transparent), transparent); }
+.xmas-glow.g3{ right:4%; top:10%; width:240px; height:240px; background:radial-gradient(closest-side, rgba(255,255,255,.10), transparent); }
+.xmas-inner{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; column-gap:32px; min-height:440px; padding-top:64px; padding-bottom:40px; }
+.xmas-copy{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+.xmas .xmas-title{ margin:0; max-width:8.5em; color:#fff; font-size:clamp(40px, 5.4vw, 64px); font-weight:800; letter-spacing:-.04em; line-height:1; text-wrap:balance; }
+.xmas-text{ margin:0; max-width:26em; font-size:18px; line-height:1.5; color:color-mix(in srgb, #fff 86%, var(--ink)); }
+.xmas-ctas{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:6px; }
+.xmas-btn{ display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 24px; border-radius:999px; background:#fff; color:var(--ink); font-size:15px; font-weight:700; text-decoration:none; transition:transform .15s ease, opacity .15s ease; }
+.xmas-btn:hover{ transform:translateY(-1px); }
+.xmas-btn:active{ transform:translateY(0); opacity:.85; }
+.xmas-link{ display:inline-flex; align-items:center; min-height:44px; color:var(--signal); font-size:15px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.xmas-link:hover{ color:#fff; }
+.xmas-link:active{ opacity:.8; }
+.xmas-btn:focus-visible, .xmas-link:focus-visible, .xmas-stage:focus-visible{ outline:2px solid var(--signal); outline-offset:3px; }
+.xmas-note{ margin:2px 0 0; font-size:14px; color:color-mix(in srgb, #fff 80%, var(--ink)); }
+.xmas-note b{ color:#fff; }
+.xmas-stage{ position:relative; display:block; }
+.xmas-stage::before{ content:""; position:absolute; left:2%; right:2%; top:4%; bottom:-4%; border-radius:50%; background:radial-gradient(closest-side, rgba(255,255,255,.20), color-mix(in srgb, var(--signal) 10%, transparent) 55%, transparent); pointer-events:none; }
+.xmas-stage::after{ content:""; position:absolute; left:12%; right:8%; bottom:6%; height:56px; border-radius:50%; background:radial-gradient(closest-side, rgba(255,255,255,.28), transparent); pointer-events:none; }
+.xmas-stage img{ position:relative; z-index:1; display:block; width:100%; max-width:540px; height:auto; margin:0 auto; transition:transform .3s ease; }
+.xmas-stage:hover img{ transform:translateY(-3px); }
+.xmas-seal{ position:absolute; z-index:2; right:2%; top:0; width:96px; height:96px; border-radius:50%; background:var(--signal); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 40px 4px color-mix(in srgb, var(--signal) 35%, transparent); }
+.xmas-seal b{ font-size:27px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+.xmas-seal span{ margin-top:3px; font-size:11.5px; font-weight:700; }
+@media (max-width:900px){
+  /* phones: title, text, the set, then the buttons */
+  .xmas-inner{ grid-template-columns:minmax(0,1fr); row-gap:12px; min-height:0; padding-top:60px; padding-bottom:28px; }
+  .xmas-copy{ display:contents; }
+  .xmas .xmas-title{ order:1; font-size:44px; }
+  .xmas-text{ order:2; font-size:15px; }
+  .xmas-stage{ order:3; margin:4px 0; }
+  .xmas-ctas{ order:4; margin-top:0; }
+  .xmas-note{ order:5; font-size:13px; }
+  .xmas-ctas .xmas-btn{ flex:1 1 100%; }
+  .xmas-seal{ width:72px; height:72px; }
+  .xmas-seal b{ font-size:20px; }
+  .xmas-seal span{ font-size:10px; }
+}
+
+/* sale labels get a small glowing light */
+.is-xmas .flag.sale::before, .is-xmas .sale-chip::before{ content:""; display:inline-block; width:6px; height:6px; margin-right:6px; border-radius:50%; background:var(--signal); box-shadow:0 0 7px 2px color-mix(in srgb, var(--signal) 60%, transparent); vertical-align:1px; }
+
+/* "Ajunge de Crăciun" (snippets/ma-xmas-ship): wide under the product grid, compact on product pages and in the cart */
+.xship{ display:flex; align-items:center; gap:24px; padding:22px 28px; border-radius:var(--r-xl); background:var(--ink); color:color-mix(in srgb, #fff 82%, var(--ink)); text-align:left; }
+.xship-ico{ flex:none; display:grid; place-items:center; width:52px; height:52px; border-radius:14px; background:color-mix(in srgb, var(--signal) 15%, transparent); color:var(--signal); }
+.xship-ico svg{ width:24px; height:24px; }
+.xship-title{ color:#fff; font-size:20px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; }
+.xship-rows{ flex:1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px 20px; font-size:14px; line-height:1.45; }
+.xship-rows > span{ display:block; }
+.xship-rows b{ color:#fff; }
+.xship-date{ white-space:nowrap; }
+.xship--home{ margin-top:28px; }
+.xship--pdp{ flex-wrap:wrap; gap:12px 14px; margin-top:16px; padding:16px 18px; }
+.xship--pdp .xship-ico{ width:40px; height:40px; border-radius:12px; }
+.xship--pdp .xship-ico svg{ width:20px; height:20px; }
+.xship--pdp .xship-title{ font-size:16px; }
+.xship--pdp .xship-rows{ flex-basis:100%; grid-template-columns:minmax(0,1fr); gap:4px; font-size:13.5px; }
+@media (max-width:900px){
+  .xship--home{ flex-wrap:wrap; gap:12px 14px; padding:18px; }
+  .xship--home .xship-ico{ width:40px; height:40px; border-radius:12px; }
+  .xship--home .xship-title{ font-size:18px; }
+  .xship--home .xship-rows{ flex-basis:100%; grid-template-columns:minmax(0,1fr); gap:6px; }
+}
+
+/* footer: a string of lights along the top + a holiday line */
+.footer.is-xmas{ position:relative; padding-top:84px; }
+.footer-xmas{ margin:0 0 14px; font-size:15px; color:color-mix(in srgb, #fff 80%, var(--ink)); }
+.footer-xmas b{ margin-right:4px; color:#fff; font-size:18px; font-weight:800; }
+
+/* cache bust 20261126T1215Z */

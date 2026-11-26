@@ -153,7 +153,8 @@
 
   {{ content_for_header }}
 </head>
-<body class="template-{{ request.page_type | handle }}">
+{%- capture ma_xmas -%}{% render 'ma-xmas-on' %}{%- endcapture -%}
+<body class="template-{{ request.page_type | handle }}{% if ma_xmas == '1' %} is-xmas{% endif %}">
   {% section 'ma-announce' %}
   {% section 'ma-header' %}
 

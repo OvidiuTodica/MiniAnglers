@@ -1,0 +1,65 @@
+{%- comment -%}
+  Christmas section, top of the homepage (owner's pick "Lumini de seară", 2026-11-26): a night band
+  with a string of lights and soft warm glows, "Crăciun la baltă", the sale line, two buttons and
+  the Method Champions set lit on a stage with a gold "-X% de Crăciun" seal (X = the set's real
+  Compare-at discount; no seal without one). Texts and dates: Theme settings > Christmas.
+  Renders nothing while the Christmas look is off (ma-xmas-on), so it can stay in index.json.
+{%- endcomment -%}
+{%- capture xmas -%}{% render 'ma-xmas-on' %}{%- endcapture -%}
+{%- if xmas == '1' -%}
+  {%- assign cp = settings.champions_product -%}
+  {%- assign champ_url = '' -%}
+  {%- assign seal_pct = 0 -%}
+  {%- if cp != blank and cp.available -%}
+    {%- assign champ_url = cp.url -%}
+    {%- assign cv = cp.variants | where: 'available' | sort: 'price' | first -%}
+    {%- if cv.compare_at_price > cv.price -%}
+      {%- assign seal_pct = cv.compare_at_price | minus: cv.price | times: 100.0 | divided_by: cv.compare_at_price | round -%}
+    {%- endif -%}
+  {%- elsif settings.champions_page != blank -%}
+    {%- assign champ_url = settings.champions_page.url -%}
+  {%- endif -%}
+
+  <section class="xmas" aria-labelledby="xmas-title">
+    <span class="xmas-glow g1" aria-hidden="true"></span>
+    <span class="xmas-glow g2" aria-hidden="true"></span>
+    <span class="xmas-glow g3" aria-hidden="true"></span>
+    {% render 'ma-xmas-lights', id: 'xl-band' %}
+    <div class="section xmas-inner">
+      <div class="xmas-copy">
+        {% render 'ma-xmas-text', tag: 'h2', id: 'xmas-title', cls: 'xmas-title', key: 'xmas.title', val: settings.xmas_title, en: settings.xmas_title_en, def: 'Crăciun la baltă' %}
+        {% render 'ma-xmas-text', tag: 'p', cls: 'xmas-text', key: 'xmas.text', val: settings.xmas_text, en: settings.xmas_text_en, def: '-15% la Method Champions și la toate piesele, până pe 24 decembrie.' %}
+        <div class="xmas-ctas">
+          <a class="xmas-btn" href="{{ routes.root_url }}#shop" data-i18n="xmas.cta">Vezi reducerile</a>
+          {%- if champ_url != blank %}
+            <a class="xmas-link" href="{{ champ_url }}" data-i18n="xmas.cta2">Personalizează setul</a>
+          {%- endif %}
+        </div>
+        <p class="xmas-note">
+          <span data-i18n="xmas.note_pre">Cu nume gravat: comandă până pe</span>
+          {% render 'ma-xmas-text', tag: 'b', key: 'xmas.named_by', val: settings.xmas_named_by, en: settings.xmas_named_by_en, def: '7 decembrie' %}
+          <span data-i18n="xmas.note_post">ca să ajungă de Crăciun.</span>
+        </p>
+      </div>
+      <a class="xmas-stage"{% if champ_url != blank %} href="{{ champ_url }}"{% endif %} aria-label="Method Champions">
+        <img src="{{ 'ma-champions-set.webp' | asset_url }}"
+             srcset="{{ 'ma-champions-set-720.webp' | asset_url }} 720w, {{ 'ma-champions-set.webp' | asset_url }} 1200w"
+             sizes="(max-width: 900px) calc(100vw - 56px), 540px"
+             width="1200" height="750" alt="Method Champions" decoding="async">
+        {%- if seal_pct > 0 -%}
+          <span class="xmas-seal"><b>-{{ seal_pct }}%</b><span data-i18n="xmas.seal">de Crăciun</span></span>
+        {%- endif -%}
+      </a>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Christmas",
+  "settings": [
+    { "type": "paragraph", "content": "The Christmas section at the top of the homepage. Its texts, the order-by days and when it switches itself off are in Theme settings > Christmas." }
+  ],
+  "presets": [{ "name": "Christmas" }]
+}
+{% endschema %}

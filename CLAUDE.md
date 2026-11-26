@@ -93,6 +93,9 @@ assets/ma-champions.js       — homepage banner, Method Champions card: lays th
                                (ma-champions-set*.webp; zone corners in data-zones). The banner splits only when Theme
                                settings > Method Champions > Configurator page is set: offer in a narrow green column,
                                Method Champions large (owner's pick, mockup variant 4); phones: Champions first, offer as a row
+sections/ma-xmas.liquid + snippets/ma-xmas-*.liquid — Christmas look "Lumini de seară" (owner's pick 2026-11-26): night band
+                               on the homepage, lights string, gold sale dot, "Ajunge de Crăciun" box (home/PDP/cart/configurator),
+                               footer lights. On/off + last day (auto-off) + texts: Theme settings > Christmas (ma-xmas-on decides)
 assets/favicon.svg           — the logo's black "m" mark on a white tile (+ favicon-32.png, favicon-192.png for Google Search, apple-touch-icon.png, og-image.png; all generated from minianglers-logo.svg)
 ```
 

@@ -41,6 +41,10 @@
 
   <div class="catnav">
     <div class="catnav-inner">
+      {%- capture xmas -%}{% render 'ma-xmas-on' %}{%- endcapture -%}
+      {%- if xmas == '1' -%}
+        <a href="{{ routes.root_url }}#shop" class="catnav-xmas"><i class="xmas-dot" aria-hidden="true"></i><span data-i18n="xmas.gifts">Cadouri de Crăciun</span></a>
+      {%- endif -%}
       {%- if section.settings.menu != blank -%}
         {%- for link in section.settings.menu.links -%}
           <a href="{{ link.url }}">{{ link.title }}</a>

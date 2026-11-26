@@ -45,6 +45,27 @@
     ]
   },
   {
+    "name": "Christmas",
+    "settings": [
+      { "type": "paragraph", "content": "The Christmas look (night \"Lumini de seară\"): the top bar, \"Cadouri de Crăciun\" in the menu, the Christmas section at the top of the homepage, a glowing dot on the sale labels, the \"Ajunge de Crăciun\" order-by box (homepage, product pages, cart) and lights in the footer. It switches itself off after the last day below. The -15% itself comes from the products' Compare-at price, not from here." },
+      { "type": "checkbox", "id": "xmas_on", "label": "Christmas look on", "default": true },
+      { "type": "text", "id": "xmas_until", "label": "Last day (year-month-day)", "default": "2026-12-24", "info": "e.g. 2026-12-24. From the next day the shop goes back to its usual look by itself. Leave empty to keep it on until you untick the box." },
+      { "type": "header", "content": "Texts" },
+      { "type": "paragraph", "content": "Leave a text empty to use the standard one (it also switches to English with the EN button). Anything you type here shows exactly as typed; put the English version in the field under it." },
+      { "type": "text", "id": "xmas_bar", "label": "Top bar", "placeholder": "-15% de Crăciun la Method Champions și la toate piesele." },
+      { "type": "text", "id": "xmas_bar_en", "label": "Top bar (English)" },
+      { "type": "text", "id": "xmas_title", "label": "Homepage title", "placeholder": "Crăciun la baltă" },
+      { "type": "text", "id": "xmas_title_en", "label": "Homepage title (English)" },
+      { "type": "text", "id": "xmas_text", "label": "Homepage text", "placeholder": "-15% la Method Champions și la toate piesele, până pe 24 decembrie." },
+      { "type": "text", "id": "xmas_text_en", "label": "Homepage text (English)" },
+      { "type": "header", "content": "Order by, for delivery before Christmas" },
+      { "type": "text", "id": "xmas_named_by", "label": "With an engraved name", "placeholder": "7 decembrie", "info": "Engraved: 8–10 working days to print + 1–3 days delivery." },
+      { "type": "text", "id": "xmas_named_by_en", "label": "With an engraved name (English)", "placeholder": "7 December" },
+      { "type": "text", "id": "xmas_plain_by", "label": "Without a name", "placeholder": "14 decembrie", "info": "Plain: 4–5 working days to print + 1–3 days delivery." },
+      { "type": "text", "id": "xmas_plain_by_en", "label": "Without a name (English)", "placeholder": "14 December" }
+    ]
+  },
+  {
     "name": "Method Champions",
     "settings": [
       { "type": "paragraph", "content": "The competition set with the 3D configurator. Pick the page that uses the template \"page.method-champions\" and the homepage banner splits in two: the offer on the left, Method Champions on the right. Leave the page empty to show only the offer." },

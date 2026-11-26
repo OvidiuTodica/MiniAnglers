@@ -1,10 +1,15 @@
 {%- comment -%} MiniAnglers footer (RO default, EN via data-i18n) {%- endcomment -%}
 {%- assign s = section.settings -%}
-<footer class="footer">
+{%- capture xmas -%}{% render 'ma-xmas-on' %}{%- endcapture -%}
+<footer class="footer{% if xmas == '1' %} is-xmas{% endif %}">
+  {%- if xmas == '1' -%}{% render 'ma-xmas-lights', id: 'xl-foot' %}{%- endif -%}
   <div class="section">
     <div class="footer-grid">
       <div class="footer-brand">
         <span class="brand-word" aria-label="MiniAnglers">{% render 'ma-logo' %}</span>
+        {%- if xmas == '1' -%}
+          <p class="footer-xmas"><b data-i18n="xmas.footer">Sărbători fericite!</b> <span data-i18n="xmas.footer_sub">Ne vedem pe baltă în</span> {{ 'now' | date: '%Y' | plus: 1 }}.</p>
+        {%- endif -%}
         <div class="footer-tag" data-i18n="footer.tagline">{{ s.tagline | default: 'Totul la locul lui.' }}</div>
         <p class="footer-sub" data-i18n="footer.blurb">{{ s.blurb | default: 'Cutii pentru nadă și suporturi, printate 3D în Timiș.' }}</p>
         {%- if s.social_instagram != blank or s.social_facebook != blank or s.social_tiktok != blank -%}

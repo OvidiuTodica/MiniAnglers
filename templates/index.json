@@ -9,6 +9,10 @@
  */
 {
   "sections": {
+    "xmas": {
+      "type": "ma-xmas",
+      "settings": {}
+    },
     "hero": {
       "type": "ma-hero",
       "settings": {
@@ -61,6 +65,7 @@
     }
   },
   "order": [
+    "xmas",
     "hero",
     "products",
     "values"

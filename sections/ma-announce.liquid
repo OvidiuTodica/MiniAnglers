@@ -6,7 +6,17 @@
 {%- endcomment -%}
 {%- if section.settings.show -%}
   {%- assign offer = settings.offer_product -%}
-  {%- if settings.offer_announce and offer != blank and offer.available -%}
+  {%- capture xmas -%}{% render 'ma-xmas-on' %}{%- endcapture -%}
+  {%- if xmas == '1' -%}
+    {%- comment -%} Christmas (Theme settings > Christmas) comes first; the set offer still shows on the homepage {%- endcomment -%}
+    <div class="announce is-offer is-xmas">
+      <a class="announce-offer" href="{{ routes.root_url }}#shop">
+        <i class="xmas-dot" aria-hidden="true"></i>
+        {% render 'ma-xmas-text', tag: 'b', key: 'xmas.bar', val: settings.xmas_bar, en: settings.xmas_bar_en, def: '-15% de Crăciun la Method Champions și la toate piesele.' %}
+        <span class="announce-link" data-i18n="xmas.see">Vezi reducerile</span>
+      </a>
+    </div>
+  {%- elsif settings.offer_announce and offer != blank and offer.available -%}
     {%- capture offer_sum -%}{% render 'ma-offer-sum' %}{%- endcapture -%}
     {%- assign offer_sum = offer_sum | strip | plus: 0 -%}
     {%- assign offer_save = offer_sum | minus: offer.price -%}

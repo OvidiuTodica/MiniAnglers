@@ -1,0 +1,17 @@
+{%- comment -%}
+  Outputs "1" while the Christmas look is on: Theme settings > Christmas > "Christmas look on",
+  up to and including the "Show until" day (YYYY-MM-DD, shop time zone). Empty date = no end.
+  Sections and snippets can't see each other's variables, so every place that changes for
+  Christmas captures this:
+    {%- capture xmas -%}{% render 'ma-xmas-on' %}{%- endcapture -%}
+    {%- if xmas == '1' -%} ... {%- endif -%}
+{%- endcomment -%}
+{%- liquid
+  if settings.xmas_on
+    assign until = settings.xmas_until | strip | remove: '-' | plus: 0
+    assign today = 'now' | date: '%Y%m%d' | plus: 0
+    if until == 0 or today <= until
+      echo '1'
+    endif
+  endif
+-%}

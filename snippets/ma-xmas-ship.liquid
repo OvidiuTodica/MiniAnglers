@@ -1,0 +1,22 @@
+{%- comment -%}
+  "Ajunge de Crăciun": the last order days for delivery before Christmas (Theme settings >
+  Christmas) and free delivery from Theme settings > Shipping prices. Shows only while the
+  Christmas look is on.
+  Usage: {% render 'ma-xmas-ship', layout: 'home' %}  (wide, under the product grid)
+         {% render 'ma-xmas-ship', layout: 'pdp' %}   (compact, product page and cart)
+{%- endcomment -%}
+{%- capture xmas -%}{% render 'ma-xmas-on' %}{%- endcapture -%}
+{%- if xmas == '1' -%}
+  {%- assign free_cents = settings.ship_free_over | default: 0 | times: 100 | round -%}
+  <div class="xship xship--{{ layout | default: 'pdp' }}">
+    <span class="xship-ico" aria-hidden="true">{% render 'ma-icon', icon: 'gift' %}</span>
+    <b class="xship-title" data-i18n="xmas.ship_title">Ajunge de Crăciun</b>
+    <div class="xship-rows">
+      <span><b data-i18n="xmas.ship_named">Cu nume gravat:</b> <span data-i18n="xmas.ship_by">comandă până pe</span> {% render 'ma-xmas-text', cls: 'xship-date', key: 'xmas.named_by', val: settings.xmas_named_by, en: settings.xmas_named_by_en, def: '7 decembrie' %}</span>
+      <span><b data-i18n="xmas.ship_plain">Fără nume:</b> <span data-i18n="xmas.ship_by">comandă până pe</span> {% render 'ma-xmas-text', cls: 'xship-date', key: 'xmas.plain_by', val: settings.xmas_plain_by, en: settings.xmas_plain_by_en, def: '14 decembrie' %}</span>
+      {%- if free_cents > 0 %}
+        <span><b data-i18n="xmas.ship_free">Livrare gratuită</b> <span data-i18n="xmas.ship_from">de la</span> <span class="xship-date">{{ free_cents | money_without_trailing_zeros }}</span></span>
+      {%- endif %}
+    </div>
+  </div>
+{%- endif -%}

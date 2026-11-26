@@ -1,0 +1,20 @@
+{%- comment -%}
+  One Christmas text: the owner's own (Theme settings > Christmas) or the standard one.
+  - setting empty: the standard Romanian text with data-i18n (ma-i18n.js swaps it to English);
+  - setting typed: shown as typed; its "(English)" twin goes in data-i18n-en.
+  tag: h2 | p | b | span (default span)
+  Usage: {% render 'ma-xmas-text', tag: 'h2', cls: 'xmas-title', key: 'xmas.title',
+           val: settings.xmas_title, en: settings.xmas_title_en, def: 'Crăciun la baltă' %}
+{%- endcomment -%}
+{%- capture attrs -%}
+  {%- if cls != blank %} class="{{ cls }}"{% endif -%}
+  {%- if id != blank %} id="{{ id }}"{% endif -%}
+  {%- if val == blank %} data-i18n="{{ key }}"{% elsif en != blank %} data-i18n-en="{{ en | escape }}"{% endif -%}
+{%- endcapture -%}
+{%- capture body -%}{% if val == blank %}{{ def }}{% else %}{{ val | escape }}{% endif %}{%- endcapture -%}
+{%- case tag -%}
+  {%- when 'h2' -%}<h2 {{ attrs }}>{{ body }}</h2>
+  {%- when 'p' -%}<p {{ attrs }}>{{ body }}</p>
+  {%- when 'b' -%}<b {{ attrs }}>{{ body }}</b>
+  {%- else -%}<span {{ attrs }}>{{ body }}</span>
+{%- endcase -%}
