@@ -811,6 +811,11 @@ a, button{ -webkit-tap-highlight-color:rgba(0,0,0,0); }
 .ma-reviews .jm-button--primary:active, .jdgm-write-review-modal .jm-button--primary:active{ transform:scale(.97); }
 .ma-reviews .jm-button:focus-visible, .jdgm-write-review-modal .jm-button:focus-visible{ outline:2px solid var(--neon); outline-offset:3px; }
 .jdgm-write-review-modal input, .jdgm-write-review-modal textarea{ font-size:16px !important; }
+/* Judge.me's accent (stars, links, form) onto the brand green; its default is a teal outside the palette */
+html:root{ --jdgm-primary-color:var(--neon) !important; }
+/* the rating scale words are CSS content in Judge.me's form, so EN swaps them here */
+html[lang="en"] .jdgm-write-review-modal__stars::before{ content:"Poor"; }
+html[lang="en"] .jdgm-write-review-modal__stars::after{ content:"Excellent"; }
 @media (max-width:760px){
   .ma-reviews{ padding:20px 16px; }
   .ma-reviews-wrap{ padding:0 16px 40px; }
