@@ -813,6 +813,7 @@ a, button{ -webkit-tap-highlight-color:rgba(0,0,0,0); }
 .jdgm-write-review-modal input, .jdgm-write-review-modal textarea{ font-size:16px !important; }
 /* Judge.me's accent (stars, links, form) onto the brand green; its default is a teal outside the palette */
 html:root{ --jdgm-primary-color:var(--neon) !important; }
+.jdgm-star, [class*="jm-star"]{ color:var(--neon) !important; }
 /* the rating scale words are CSS content in Judge.me's form, so EN swaps them here */
 html[lang="en"] .jdgm-write-review-modal__stars::before{ content:"Poor"; }
 html[lang="en"] .jdgm-write-review-modal__stars::after{ content:"Excellent"; }
