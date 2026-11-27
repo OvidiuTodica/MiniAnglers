@@ -3,7 +3,11 @@
     "main": {
       "type": "ma-configurator",
       "settings": {}
+    },
+    "reviews": {
+      "type": "ma-reviews",
+      "settings": {}
     }
   },
-  "order": ["main"]
+  "order": ["main", "reviews"]
 }

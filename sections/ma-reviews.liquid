@@ -1,0 +1,17 @@
+{%- comment -%}
+  Reviews under a JSON product template (Method Champions configurator page).
+  The plain product page renders the snippet directly from templates/product.liquid.
+{%- endcomment -%}
+{%- if product -%}
+  <div class="ma-reviews-wrap">
+    {% render 'ma-reviews', product: product %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recenzii (Judge.me)",
+  "settings": [],
+  "presets": [{ "name": "Recenzii (Judge.me)" }]
+}
+{% endschema %}

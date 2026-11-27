@@ -58,6 +58,9 @@
       'product.photo_soon': 'Foto în curând',
       'cart.added': 'Adăugat în coș', 'cart.view': 'Vezi coșul',
       'pdp.trust': 'Printat în Timiș, livrare în 4-5 zile.',
+      // reviews (snippets/ma-reviews.liquid)
+      'reviews.title': 'Ce spun pescarii',
+      'reviews.sub': 'Recenzii lăsate de clienții care au comandat de la noi.',
       // shipping prices (snippets/ma-ship-rates.liquid)
       'ship.title': 'Livrare la adresă, prin curier',
       'ship.free_from': 'Gratuită pentru comenzile de la',
@@ -200,6 +203,9 @@
       'product.photo_soon': 'Photo soon',
       'cart.added': 'Added to cart', 'cart.view': 'View cart',
       'pdp.trust': 'Printed in Timiș, 4-5 day delivery.',
+      // reviews (snippets/ma-reviews.liquid)
+      'reviews.title': 'What anglers say',
+      'reviews.sub': 'Reviews from customers who ordered from us.',
       'ship.title': 'Home delivery by courier',
       'ship.free_from': 'Free on orders from',
       'ship.cart_lead': 'Courier delivery:', 'ship.or': 'or', 'ship.cart_choose': 'You pick the courier at the next step.',
