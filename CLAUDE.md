@@ -65,6 +65,10 @@ sections/ma-*.liquid         — homepage/global sections (announce, header, her
                                ma-products reads collections.all directly (no manual blocks): published products appear automatically, the engraving add-on is skipped, tags nou/bestseller → badges, Product type → filter chips
 snippets/ma-*.liquid         — reusable partials (icon sprite, legal block, legal nav)
 templates/                   — page/product/collection/cart/search/404 templates + all legal pages
+templates/product.json       — product page = sections/ma-product.liquid (the former product.liquid, moved 2026-11-27 so app
+                               blocks can be placed) + sections/ma-reviews.liquid. Judge.me (free) reviews: star badge block
+                               under the title, Review Widget block in ma-reviews (also in product.method-champions.json),
+                               app embed in settings_data.json. Judge.me v3 renders only through app blocks, never plain markup
 config/settings_schema.json  — theme editor settings definitions
 config/settings_data.json    — current settings values, incl. brand color tokens
 locales/en.default.json      — Shopify-required locale file (see §3 — NOT what drives on-page translation)
@@ -72,6 +76,7 @@ assets/minianglers.css       — the entire stylesheet, single file
 assets/ma-i18n.js            — custom RO/EN toggle (see §3)
 assets/ma-product.js         — product page logic (engraving config, variant/price updates)
 assets/ma-cart.js            — cart drawer/line-item logic
+assets/ma-reviews.js         — EN for Judge.me's (Romanian-only) texts on the RO/EN toggle; product pages only
 assets/plus-jakarta-sans*.woff2 — the self-hosted brand font (see "Font loading" below)
 sections/ma-configurator.liquid + templates/product.method-champions.json + page.method-champions.json
                              — Method Champions 3D configurator. The product "Method Champions" (Admin > Products, theme template
