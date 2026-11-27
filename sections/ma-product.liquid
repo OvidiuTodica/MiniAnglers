@@ -1,5 +1,7 @@
 {%- comment -%}
-  MiniAnglers product page (RO default, EN via data-i18n).
+  MiniAnglers product page (RO default, EN via data-i18n). Section of
+  templates/product.json (was templates/product.liquid until 2026-11-27; moved
+  so Judge.me's app blocks can be placed: star badge here, reviews in ma-reviews).
   Personalization lives here: the product ships plain by default; the paid
   custom engraving (name / club / team code) has a live preview. The typed
   text travels as a line-item property on the main product; when
@@ -77,8 +79,10 @@
 
     <div class="product-info">
       <h1>{{ product.title }}</h1>
-      {%- comment -%} Judge.me star badge (empty until the product has reviews); links to the reviews below {%- endcomment -%}
-      <a class="pdp-stars" href="#recenzii"><span class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}" data-template="product">{{ product.metafields.judgeme.badge }}</span></a>
+      {%- comment -%} App blocks (Judge.me star badge) sit under the title; the badge links to the reviews below {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}<a class="pdp-stars" href="#recenzii" {{ block.shopify_attributes }}>{% render block %}</a>{%- endif -%}
+      {%- endfor -%}
       <div class="product-price-row">
         <div class="product-price">{{ cur.price | money }}</div>
         <s class="product-was" data-compare{% if sale_pct == 0 %} hidden{% endif %}>{% if sale_pct > 0 %}{{ cur.compare_at_price | money }}{% endif %}</s>
@@ -274,7 +278,6 @@
     </div>
   </div>
 
-  {% render 'ma-reviews', product: product %}
 
   {%- comment -%} Sticky add-to-cart bar (mobile), shown by JS once the main button scrolls away {%- endcomment -%}
   <div class="pdp-sticky" data-pdp-sticky>
@@ -287,3 +290,11 @@
     </button>
   </div>
 </div>
+
+{% schema %}
+{
+  "name": "Pagina produsului",
+  "blocks": [{ "type": "@app" }],
+  "settings": []
+}
+{% endschema %}

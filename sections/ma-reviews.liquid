@@ -1,16 +1,28 @@
 {%- comment -%}
-  Reviews under a JSON product template (Method Champions configurator page).
-  The plain product page renders the snippet directly from templates/product.liquid.
+  Product reviews (Judge.me, free plan, installed 2026-11-27). Used by
+  templates/product.json and product.method-champions.json. Judge.me's
+  "Reviews widget" is an app block placed in this section (Theme editor or the
+  template JSON); the app embed in config/settings_data.json loads its script.
+  Judge.me draws its own texts in Romanian (its widget language).
 {%- endcomment -%}
 {%- if product -%}
   <div class="ma-reviews-wrap">
-    {% render 'ma-reviews', product: product %}
+    <section class="ma-reviews" id="recenzii" aria-labelledby="ma-reviews-h">
+      <div class="ma-reviews-head">
+        <h2 id="ma-reviews-h" data-i18n="reviews.title">Ce spun pescarii</h2>
+        <p data-i18n="reviews.sub">Recenzii lăsate de clienții care au comandat de la noi.</p>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="ma-reviews-app" {{ block.shopify_attributes }}>{% render block %}</div>
+      {%- endfor -%}
+    </section>
   </div>
 {%- endif -%}
 
 {% schema %}
 {
   "name": "Recenzii (Judge.me)",
+  "blocks": [{ "type": "@app" }],
   "settings": [],
   "presets": [{ "name": "Recenzii (Judge.me)" }]
 }

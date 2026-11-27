@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "ma-product",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "ma-reviews",
+      "settings": {}
+    }
+  },
+  "order": ["main", "reviews"]
+}

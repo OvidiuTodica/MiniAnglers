@@ -790,13 +790,14 @@ a, button{ -webkit-tap-highlight-color:rgba(0,0,0,0); }
 .pdp-trust{ display:flex; align-items:center; gap:8px; margin-top:14px; font-family:var(--body); font-size:13px; font-weight:600; color:var(--mute); }
 .pdp-trust svg{ color:var(--neon-deep); flex:none; }
 
-/* Reviews (Judge.me) — snippets/ma-reviews.liquid. Judge.me ships its own CSS;
+/* Reviews (Judge.me) — sections/ma-reviews.liquid + the badge block in sections/ma-product.liquid. Judge.me ships its own CSS;
    these rules only bring its stars, buttons and type onto the storefront tokens. */
 .pdp-stars{ display:inline-flex; margin:-14px 0 14px; text-decoration:none; border-radius:var(--r-sm); }
 .pdp-stars:empty, .pdp-stars .jdgm-prev-badge[data-number-of-reviews="0"]{ display:none; }
 .pdp-stars:focus-visible{ outline:2px solid var(--neon); outline-offset:3px; }
 .ma-reviews-wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px 60px; }
-.ma-reviews{ margin-top:56px; padding:28px; background:var(--bg2); border:1px solid var(--line); border-radius:var(--r-xl); box-shadow:var(--shadow-glass); scroll-margin-top:90px; }
+.cfg ~ .ma-reviews-wrap, .shopify-section:has(.cfg) + .shopify-section .ma-reviews-wrap{ padding-top:40px; }
+.ma-reviews{ padding:28px; background:var(--bg2); border:1px solid var(--line); border-radius:var(--r-xl); box-shadow:var(--shadow-glass); scroll-margin-top:90px; }
 .ma-reviews-head h2{ font-size:clamp(24px,2.6vw,30px); font-weight:800; letter-spacing:-.02em; line-height:1.15; color:var(--ink); }
 .ma-reviews-head p{ margin-top:6px; color:var(--mute); font-size:15px; }
 .ma-reviews .jdgm-widget, .pdp-stars .jdgm-widget{ font-family:var(--font-body) !important; color:var(--ink); }
@@ -814,7 +815,7 @@ a, button{ -webkit-tap-highlight-color:rgba(0,0,0,0); }
 .ma-reviews .jdgm-write-rev-link:focus-visible, .ma-reviews .jdgm-submit-rev:focus-visible{ outline:2px solid var(--neon); outline-offset:3px; }
 .ma-reviews .jdgm-form input, .ma-reviews .jdgm-form textarea{ font-size:16px !important; border:1px solid var(--line) !important; border-radius:var(--r-md) !important; }
 @media (max-width:760px){
-  .ma-reviews{ margin-top:36px; padding:20px 16px; }
+  .ma-reviews{ padding:20px 16px; }
   .ma-reviews-wrap{ padding:0 16px 40px; }
 }
 /* courier prices under add-to-cart (snippets/ma-ship-rates.liquid) */
